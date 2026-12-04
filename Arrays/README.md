@@ -350,6 +350,128 @@ Time Complexity: O(n)
 
 Space Complexity: O(1)
 
+**Move zeros to end**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int arr[]={1,0,0,1,1,0,0,2};
+    int size=sizeof(arr)/sizeof(arr[0]);
+    int left=0;
+    for(int right=0;right<size;right++){
+        if(arr[right]==0){
+            swap(arr[left],arr[right]);
+            left++;
+        }
+    }
+    for(int i=0;i<size;i++){
+        cout<<arr[i]<<" ";
+    }}
+    
+```
+output
+```text
+1,1,1,2,0,0,0,0
+```
+**Move zeros to front**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int arr[]={1,0,0,1,1,0,0,2};
+    int size=sizeof(arr)/sizeof(arr[0]);
+    int left=0;
+    for(int right=0;right<size;right++){
+        if(arr[right]==0){
+            swap(arr[left],arr[right]);
+            left++;
+        }
+    }
+    for(int i=0;i<size;i++){
+        cout<<arr[i]<<" ";
+    }}
+    
+```
+output
+```text
+0 0 0 0 1 1 1 2 
+```
+
+**Sort Colors (Dutch National Flag):**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int arr[] = {0, 1, 0, 1, 2, 0, 1, 0, 2};
+    int size = sizeof(arr) / sizeof(arr[0]);
+
+    int low = 0, mid = 0, high = size - 1;
+
+    while (mid <= high) {
+        if (arr[mid] == 0) {
+            swap(arr[low], arr[mid]);
+            low++;
+            mid++;
+        } else if (arr[mid] == 1) {
+            mid++;
+        } else { // arr[mid] == 2
+            swap(arr[mid], arr[high]);
+            high--;
+        }
+    }
+
+    for (int x : arr) {
+        cout << x << " ";
+    }
+    return 0;
+}
+```
+output:
+```text
+0 0 0 0 1 1 2
+```
+
+
+**Container With Most Water**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int arr[] = {1,8,6,2,5,4,8,3,7};
+    int size = sizeof(arr) / sizeof(arr[0]);
+    int left=0;
+    int max_area=0;
+    int right=size-1;
+    while(left<right){
+        int height=min(arr[left],arr[right]);
+        int width=right-left;
+        int area=height*width;
+        if(arr[left]<arr[right]){
+            left++;
+        }
+        else{
+            right;
+        }
+        if(area>max_area){
+            max_area=area;
+        }
+        else{
+            left++;
+            right--;
+        }
+    }
+    
+    cout<<max_area;
+}
+```
+Output:
+```text
+49
+```
 🎯 Learning Objectives
 Understand different DSA patterns.
 Improve logical thinking and problem-solving skills.
