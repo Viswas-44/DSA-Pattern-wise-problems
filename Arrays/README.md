@@ -472,6 +472,70 @@ Output:
 ```text
 49
 ```
+**Trapping Rain Water(Bruce force method)**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    
+	vector<int>height={4, 2, 0, 3, 2, 5};
+	int size=height.size()-1;
+    int leftMax=0;
+    int rightMax=0;
+    int water=0;
+    for(int i=0;i<size;i++){
+        for(int j=0;j<=i;j++){
+            leftMax=max(leftMax,height[j]);
+        }
+        for(int k=i; k<size;k++){
+            rightMax=max(rightMax,height[k]);
+        }
+        water+=min(leftMax,rightMax)-height[i];
+    }
+    cout<<water;
+
+}
+```
+Output:
+```text
+9
+```
+
+**Trapping rain water(2 pointers)**
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    vector<int>height={4, 2, 0, 3, 2, 5};
+    int size=height.size();
+    int left=0;
+    int right=size-1;
+    int leftMax=0;
+    int rightMax=0;
+    int water=0;
+    while(left<right){
+        if(height[left]<height[right]){
+            leftMax=max(leftMax,height[left]);
+            water+=leftMax-height[left];
+            left++;
+        }
+        else{
+            rightMax=max(rightMax,height[right]);
+            water+=rightMax-height[right];
+            right--;
+        }
+    }
+    cout<<"Water Trapped:"<<water;
+    return 0;
+}
+```
+Output:
+```text
+9
+```
+
 🎯 Learning Objectives
 Understand different DSA patterns.
 Improve logical thinking and problem-solving skills.
